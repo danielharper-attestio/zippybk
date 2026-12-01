@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free debt review — Northbridge Debt Help</title>
+<!-- ATTESTIO: no tag yet — the tag is added later. -->
+<style>
+:root { --navy: #1B2B4B; --blue: #2F5BD3; --blue-dark: #2349B0; --blue-bg: #EBF0FC; --ink: #16213A; --ink-soft: #3F4A60; --mute: #67728A; --rule: #D9DEE7; --bg: #F4F6FA; --red: #B42318; --red-bg: #FEF3F2; --green: #157F4B; --green-bg: #E8F6EE;
+  --font: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { font-family: var(--font); color: var(--ink); background: var(--bg); -webkit-font-smoothing: antialiased; }
+a { color: var(--blue-dark); }
+.top { background: #fff; border-bottom: 1px solid var(--rule); }
+.top-in { max-width: 980px; margin: 0 auto; padding: 14px 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--navy); font-weight: 700; font-size: 17px; letter-spacing: -.01em; }
+.brand-mark { width: 30px; height: 30px; border-radius: 8px; background: linear-gradient(135deg, var(--blue), #5B8BF0); display: grid; place-items: center; color: #fff; font-size: 15px; }
+.top-call { font-size: 13.5px; color: var(--ink-soft); text-align: right; line-height: 1.3; }
+.top-call b { display: block; color: var(--navy); font-size: 15px; white-space: nowrap; }
+.wrap { max-width: 640px; margin: 0 auto; padding: 28px 20px 40px; }
+.intro { margin: 0 0 18px; font-size: 15px; line-height: 1.5; color: var(--ink-soft); }
+.card { background: #fff; border: 1px solid var(--rule); border-radius: 16px; padding: 28px; box-shadow: 0 18px 40px -30px rgba(27,43,75,.35); }
+.progress { margin: 0 0 22px; }
+.progress-meta { display: flex; justify-content: space-between; gap: 12px; font-size: 12.5px; color: var(--mute); margin: 0 0 8px; }
+.progress-meta strong { color: var(--navy); text-transform: uppercase; letter-spacing: .04em; font-size: 12px; }
+.bar { height: 8px; background: #E4E8EF; border-radius: 999px; overflow: hidden; }
+.bar i { display: block; height: 100%; width: 0; background: var(--blue); border-radius: 999px; transition: width .3s ease; }
+.q { border: 0; margin: 0; padding: 0; min-width: 0; }
+.q h1, .q legend { display: block; font-size: 23px; line-height: 1.25; margin: 0 0 8px; padding: 0; color: var(--navy); letter-spacing: -.01em; outline: none; font-weight: 700; }
+.help { margin: 0 0 20px; font-size: 14.5px; line-height: 1.5; color: var(--ink-soft); }
+.amount { text-align: center; margin: 8px 0 6px; }
+.amount output { display: block; font-size: 38px; font-weight: 800; color: var(--navy); letter-spacing: -.02em; }
+.amount small { color: var(--mute); font-size: 13px; }
+.slider { display: grid; grid-template-columns: 44px 1fr 44px; align-items: center; gap: 12px; margin: 14px 0 4px; }
+.slider button { width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid var(--rule); background: #fff; font-size: 22px; line-height: 1; color: var(--navy); cursor: pointer; }
+.slider input { width: 100%; accent-color: var(--blue); }
+.ends { display: flex; justify-content: space-between; font-size: 12px; color: var(--mute); margin: 0 56px; }
+.opts { display: grid; gap: 10px; }
+.opt { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 15px 16px; border: 1.5px solid var(--rule); border-radius: 12px; cursor: pointer; font-size: 15.5px; font-weight: 500; background: #fff; }
+.opt:hover { border-color: #9FB0C6; }
+.opt input { position: absolute; opacity: 0; pointer-events: none; }
+.opt i { width: 22px; height: 22px; border: 1.5px solid var(--rule); display: grid; place-items: center; color: transparent; flex-shrink: 0; font-style: normal; font-size: 13px; }
+.opt.radio i { border-radius: 50%; }
+.opt.check i { border-radius: 6px; }
+.opt:has(input:checked) { border-color: var(--blue); background: var(--blue-bg); }
+.opt:has(input:checked) i { background: var(--blue); border-color: var(--blue); color: #fff; }
+.opt:has(input:focus-visible) { outline: 3px solid rgba(47,91,211,.35); outline-offset: 2px; }
+.found { background: var(--green-bg); border-radius: 12px; padding: 18px; }
+.found h1 { color: var(--green); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; }
+.chips span { background: #fff; border: 1px solid #BFE3CF; border-radius: 999px; padding: 5px 11px; font-size: 13px; color: var(--ink); }
+.found ul { margin: 0; padding-left: 20px; line-height: 1.7; font-size: 14.5px; color: var(--ink-soft); }
+.field { margin: 0 0 18px; }
+.field:last-child { margin-bottom: 0; }
+.field label { display: block; font-size: 14px; font-weight: 600; color: var(--ink-soft); margin: 0 0 8px; }
+.field input, .field select { width: 100%; height: 50px; padding: 0 14px; border: 1.5px solid var(--rule); border-radius: 10px; font: inherit; font-size: 16px; color: var(--ink); background: #fff; }
+.field input:focus, .field select:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 3px rgba(47,91,211,.18); }
+.field.bad input, .field.bad select { border-color: var(--red); }
+.ferr { margin: 6px 0 0; font-size: 13px; color: var(--red); min-height: 0; }
+.ferr:empty { display: none; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.three { display: grid; grid-template-columns: 1fr 1fr 1.4fr; gap: 12px; }
+.addr { display: grid; grid-template-columns: 1fr 1.6fr 1fr; gap: 12px; }
+.two > .field, .three > .field, .addr > .field { margin: 0; }
+.serr { margin: 14px 0 0; padding: 10px 12px; border-radius: 10px; background: var(--red-bg); color: var(--red); font-size: 13.5px; }
+.serr:empty { display: none; }
+.consent { margin: 22px 0 0; padding: 12px 14px; border-radius: 10px; background: var(--bg); font-size: 11.5px; line-height: 1.6; color: var(--ink-soft); }
+.actions { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 26px; }
+.back { border: 0; background: none; font: inherit; font-size: 14px; font-weight: 600; color: var(--blue-dark); cursor: pointer; padding: 6px 2px; }
+.back[hidden] { visibility: hidden; display: inline; }
+.next { height: 52px; min-width: 200px; padding: 0 26px; border: 0; border-radius: 12px; background: var(--blue); color: #fff; font: inherit; font-size: 16px; font-weight: 700; cursor: pointer; }
+.next:hover { background: var(--blue-dark); }
+.next.final { background: var(--green); }
+.next:focus-visible, .back:focus-visible { outline: 3px solid rgba(47,91,211,.35); outline-offset: 2px; }
+.processing, .done { text-align: center; padding: 14px 0; }
+.spin { width: 44px; height: 44px; border-radius: 50%; border: 4px solid var(--blue-bg); border-top-color: var(--blue); margin: 0 auto 16px; animation: spin .9s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.tick { width: 64px; height: 64px; border-radius: 50%; background: var(--green); color: #fff; display: grid; place-items: center; margin: 0 auto 16px; font-size: 30px; }
+.done ol { text-align: left; max-width: 420px; margin: 16px auto 0; padding-left: 20px; color: var(--ink-soft); line-height: 1.6; font-size: 14.5px; }
+.foot { max-width: 980px; margin: 0 auto; padding: 20px; font-size: 12px; line-height: 1.6; color: var(--mute); text-align: center; }
+.foot b { color: var(--ink-soft); }
+@media (max-width: 560px) {
+  .wrap { padding: 18px 14px 30px; } .card { padding: 22px 18px; border-radius: 14px; } .q h1, .q legend { font-size: 21px; }
+  .two, .addr { grid-template-columns: 1fr; gap: 18px; } .top-call span { display: none; }
+  .actions { flex-direction: column-reverse; } .next { width: 100%; min-width: 0; }
+}
+</style>
+</head>
+<body>
+<!-- ATTESTIO TEST CASE (step submits). Northbridge Debt Help is a fictitious company.
+     This page copies the SHAPE of a live client form (found 2026-12-01; prod record a-wkVth3SzaZOyLncRIFKA):
+       • ONE <form>; each step is built with innerHTML, so the previous step's inputs are REMOVED from the page;
+       • every "Continue" is a real type="submit" button; the page's own submit listener cancels the submit and
+         builds the next step at once, before anything listening later on the form can read it;
+       • single-choice steps move on by themselves 0.3 s after a tap, with no submit at all;
+       • the lead is only announced to the page (zippy:lead) — it is not posted anywhere.
+     Fields carry NO data-attestio-field tags, like the client's page. Date of birth is masked (data-attestio-mask).
+     Keep this behaviour as it is: it is the regression case for the tracker fix. -->
+<header class="top"><div class="top-in">
+  <a class="brand" href="#" aria-label="Northbridge Debt Help"><span class="brand-mark" aria-hidden="true">N</span>Northbridge Debt Help</a>
+  <div class="top-call"><span>Questions? Talk to a counselor</span><b>(800) 555-0177</b></div>
+</div></header>
+<main class="wrap">
+  <p class="intro">Answer a few questions. It’s free, takes about two minutes, and sending your request doesn’t enroll you in anything.</p>
+  <form class="card" id="nbForm" novalidate autocomplete="on" aria-label="Debt review request">
+    <div class="progress" id="progress"><div class="progress-meta"><strong id="section">Your situation</strong><span id="pct">9% complete</span></div><div class="bar" aria-hidden="true"><i id="bar"></i></div></div>
+    <div id="host"><noscript><p>This form needs JavaScript.</p></noscript></div>
+  </form>
+</main>
+<footer class="foot">
+  <p><b>Northbridge Debt Help, LLC</b> · 400 Commerce St, Suite 210, Nashville, TN 37219 · <a href="#privacy">Privacy Policy</a> · <a href="#terms">Terms of Use</a></p>
+  <p>Northbridge is not a lender and does not assume debts. Programs are not available in all states. Results vary.</p>
+  <p><b>Test case:</b> Northbridge Debt Help is a fictitious company used for Attestio testing. Phone numbers and addresses are not real.</p>
+</footer>
+<script>
+(function () {
+  'use strict';
+  var form = document.getElementById('nbForm'), host = document.getElementById('host');
+  var STOPS = [1000, 2500, 5000, 7500, 10000, 12500, 15000, 20000, 25000, 30000, 40000, 50000, 60000, 75000, 100000];
+  var RANGES = [[0, 4999, '1000-4999'], [5000, 9999, '5000-9999'], [10000, 19999, '10000-19999'], [20000, 29999, '20000-29999'], [30000, 49999, '30000-49999'], [50000, 1e9, '50000+']];
+  var DEBT_TYPES = [['credit_cards', 'Credit cards'], ['medical', 'Medical bills'], ['personal_loans', 'Personal loans'], ['collections', 'Collection accounts'], ['store_cards', 'Store cards']];
+  var PAYMENTS = [['current', 'Yes, I’m current'], ['struggling', 'I’m current but struggling'], ['behind_1_2', 'Behind 1–2 months'], ['behind_3', 'Behind 3+ months']];
+  var HARDSHIP = [['income', 'Lost income or reduced hours'], ['medical', 'Medical expenses'], ['rates', 'High interest rates'], ['family', 'Divorce or family change'], ['other', 'Something else']];
+  var CREDIT = [['excellent', 'Excellent'], ['good', 'Good'], ['fair', 'Fair'], ['poor', 'Poor'], ['not_sure', 'Not sure']];
+  var STATES = { AL: 'Alabama', AZ: 'Arizona', CA: 'California', CO: 'Colorado', FL: 'Florida', GA: 'Georgia', IL: 'Illinois', MI: 'Michigan', NC: 'North Carolina', NJ: 'New Jersey', NY: 'New York', OH: 'Ohio', PA: 'Pennsylvania', TN: 'Tennessee', TX: 'Texas', VA: 'Virginia', WA: 'Washington' };
+  /* a small built-in ZIP lookup (the client's page fetches a JSON file; a short list is enough here) */
+  var ZIPS = { '30303': ['Atlanta', 'GA'], '73301': ['Austin', 'TX'], '10001': ['New York', 'NY'], '37219': ['Nashville', 'TN'], '33131': ['Miami', 'FL'], '60601': ['Chicago', 'IL'], '98101': ['Seattle', 'WA'], '85004': ['Phoenix', 'AZ'] };
+
+  var answers = { debt_estimate: 10000, debt_amount: '', debt_types: [], payment_status: '', hardship_reasons: [], credit_rating: '', first_name: '', last_name: '', email: '', dob: '', address: '', zip: '', city: '', state: '', phone: '' };
+  var autoCity = '';
+  function esc(v) { return String(v == null ? '' : v).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function money(n) { return '$' + Number(n).toLocaleString('en-US') + (n >= 100000 ? '+' : ''); }
+  function rangeOf(n) { for (var i = 0; i < RANGES.length; i++) if (n >= RANGES[i][0] && n <= RANGES[i][1]) return RANGES[i][2]; return ''; }
+  function setAmount(n) { answers.debt_estimate = n; answers.debt_amount = rangeOf(n); }
+  function label(list, v) { for (var i = 0; i < list.length; i++) if (list[i][0] === v) return list[i][1]; return v; }
+  function first() { return answers.first_name.trim(); }
+
+  /* the entry link may carry the amount (?debt_amount=5000-9999), like the client's ad links */
+  (function () {
+    var r = new URLSearchParams(location.search).get('debt_amount');
+    for (var i = 0; i < RANGES.length; i++) if (RANGES[i][2] === r) { var lo = RANGES[i][0], s = STOPS.filter(function (x) { return x >= lo; })[0]; setAmount(s || STOPS[0]); return; }
+    setAmount(answers.debt_estimate);
+  })();
+
+  function tiles(name, list, multi) {
+    var cur = answers[name];
+    return '<div class="opts">' + list.map(function (o, i) {
+      var on = multi ? cur.indexOf(o[0]) > -1 : cur === o[0];
+      return '<label class="opt ' + (multi ? 'check' : 'radio') + '"><input type="' + (multi ? 'checkbox' : 'radio') + '" name="' + name + '" id="' + name + '-' + i + '" value="' + o[0] + '"' + (on ? ' checked' : '') + '><span>' + esc(o[1]) + '</span><i>✓</i></label>';
+    }).join('') + '</div>';
+  }
+  function field(name, text, attrs, value) {
+    return '<div class="field" data-field="' + name + '"><label for="nb-' + name + '">' + text + '</label><input id="nb-' + name + '" name="' + name + '" value="' + esc(value) + '" ' + attrs + '><p class="ferr" id="nb-err-' + name + '"></p></div>';
+  }
+  var STEP_ERR = '<p class="serr" id="nb-err-step" role="alert"></p>';
+
+  var steps = [
+    { id: 'amount', section: 'Your situation',
+      html: function () { var idx = STOPS.indexOf(answers.debt_estimate); if (idx < 0) idx = 4;
+        return '<fieldset class="q"><legend tabindex="-1">About how much unsecured debt do you have?</legend><p class="help">Credit cards, medical bills, personal loans and collections. Not your mortgage or car loan. It’s fine to estimate.</p>' +
+          '<div class="amount"><output id="nb-amount" for="nb-debt">' + money(answers.debt_estimate) + '</output><small>Slide to change</small></div>' +
+          '<div class="slider"><button type="button" id="nb-minus" aria-label="Less">−</button><input type="range" id="nb-debt" name="debt_estimate" min="0" max="' + (STOPS.length - 1) + '" step="1" value="' + idx + '" aria-label="Total unsecured debt"><button type="button" id="nb-plus" aria-label="More">+</button></div>' +
+          '<div class="ends" aria-hidden="true"><span>$1K</span><span>$100K+</span></div></fieldset>'; },
+      check: function () { return ''; } },
+    { id: 'types', section: 'Your situation',
+      html: function () { return '<fieldset class="q"><legend tabindex="-1">Which debts do you want help with?</legend><p class="help">Choose all that apply.</p>' + tiles('debt_types', DEBT_TYPES, true) + STEP_ERR + '</fieldset>'; },
+      check: function () { return answers.debt_types.length ? '' : 'Choose at least one type of debt.'; } },
+    { id: 'payments', section: 'Your situation', auto: true,
+      html: function () { return '<fieldset class="q"><legend tabindex="-1">Are you keeping up with your payments?</legend><p class="help">Being behind won’t disqualify you.</p>' + tiles('payment_status', PAYMENTS, false) + STEP_ERR + '</fieldset>'; },
+      check: function () { return answers.payment_status ? '' : 'Choose the option that fits best.'; } },
+    { id: 'hardship', section: 'Your situation',
+      html: function () { return '<fieldset class="q"><legend tabindex="-1">What’s making it hard to keep up?</legend><p class="help">Choose all that apply.</p>' + tiles('hardship_reasons', HARDSHIP, true) + STEP_ERR + '</fieldset>'; },
+      check: function () { return answers.hardship_reasons.length ? '' : 'Choose at least one reason.'; } },
+    { id: 'credit', section: 'Your situation', auto: true,
+      html: function () { return '<fieldset class="q"><legend tabindex="-1">How would you describe your credit?</legend><p class="help">A rough idea is fine. This does not check your credit.</p>' + tiles('credit_rating', CREDIT, false) + STEP_ERR + '</fieldset>'; },
+      check: function () { return answers.credit_rating ? '' : 'Pick the closest match, or choose Not sure.'; } },
+    { id: 'found', section: 'Your situation',
+      html: function () { var chips = ['<b>' + esc(money(answers.debt_estimate)) + '</b> in debt'].concat(answers.debt_types.map(function (t) { return esc(label(DEBT_TYPES, t)); }));
+        if (answers.payment_status) chips.push(esc(label(PAYMENTS, answers.payment_status)));
+        return '<div class="q found"><h1 tabindex="-1">Good news: counselors in our network help people in your situation.</h1><div class="chips">' + chips.map(function (c) { return '<span>' + c + '</span>'; }).join('') + '</div>' +
+          '<ul><li>Debt settlement</li><li>Debt consolidation</li><li>Credit counseling</li></ul></div><p class="help" style="margin:14px 0 0">Next: a few details so a counselor can review your request. About a minute.</p>'; },
+      check: function () { return ''; } },
+    { id: 'name', section: 'About you',
+      html: function () { return '<div class="q"><h1 tabindex="-1">Who should the counselor ask for?</h1><p class="help">Use your legal name.</p><div class="two">' +
+          field('first_name', 'First name', 'autocomplete="given-name" maxlength="40"', answers.first_name) + field('last_name', 'Last name', 'autocomplete="family-name" maxlength="40"', answers.last_name) + '</div></div>'; },
+      check: function () { var e = {}, re = /^[A-Za-z][A-Za-z' -]*$/;
+        if (!answers.first_name.trim()) e.first_name = 'Enter your first name.'; else if (!re.test(answers.first_name.trim())) e.first_name = 'Use letters only.';
+        if (!answers.last_name.trim()) e.last_name = 'Enter your last name.'; else if (!re.test(answers.last_name.trim())) e.last_name = 'Use letters only.';
+        return Object.keys(e).length ? e : ''; } },
+    { id: 'email', section: 'About you',
+      html: function () { return '<div class="q"><h1 tabindex="-1">' + (first() ? 'Thanks, ' + esc(first()) + '. ' : '') + 'What’s your email?</h1><p class="help">We’ll send a copy of your request here.</p>' +
+          field('email', 'Email address', 'type="email" inputmode="email" autocomplete="email" maxlength="100"', answers.email) + '</div>'; },
+      check: function () { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(answers.email.trim()) ? '' : { email: 'Enter an email like name@example.com.' }; } },
+    { id: 'dob', section: 'About you',
+      html: function () { var p = (answers.dob || '--').split('-');
+        return '<fieldset class="q"><legend tabindex="-1">What’s your date of birth?</legend><p class="help">Used to confirm your identity. It does not affect your credit.</p><div class="three">' +
+          field('dob_month', 'Month', 'inputmode="numeric" maxlength="2" placeholder="MM" autocomplete="bday-month" data-attestio-mask', p[1] || '') +
+          field('dob_day', 'Day', 'inputmode="numeric" maxlength="2" placeholder="DD" autocomplete="bday-day" data-attestio-mask', p[2] || '') +
+          field('dob_year', 'Year', 'inputmode="numeric" maxlength="4" placeholder="YYYY" autocomplete="bday-year" data-attestio-mask', p[0] || '') + '</div>' + STEP_ERR + '</fieldset>'; },
+      check: function () { var m = +val('dob_month'), d = +val('dob_day'), y = +val('dob_year');
+        if (!m || !d || String(y).length !== 4) return 'Enter your full date of birth.';
+        var dt = new Date(y, m - 1, d); if (dt.getFullYear() !== y || dt.getMonth() !== m - 1 || dt.getDate() !== d) return 'That date doesn’t exist. Check the month and day.';
+        var t = new Date(), age = t.getFullYear() - y - ((t.getMonth() > m - 1 || (t.getMonth() === m - 1 && t.getDate() >= d)) ? 0 : 1);
+        if (age < 18) return 'You must be 18 or older to send a request.'; if (age > 110) return 'Check the year you entered.';
+        answers.dob = y + '-' + String(m).padStart(2, '0') + '-' + String(d).padStart(2, '0'); return ''; } },
+    { id: 'address', section: 'About you',
+      html: function () { var opts = '<option value="">Select…</option>' + Object.keys(STATES).map(function (c) { return '<option value="' + c + '"' + (answers.state === c ? ' selected' : '') + '>' + STATES[c] + '</option>'; }).join('');
+        return '<div class="q"><h1 tabindex="-1">What’s your home address?</h1><p class="help">Programs differ by state.</p>' + field('address', 'Street address', 'autocomplete="address-line1" maxlength="100"', answers.address) +
+          '<div class="addr">' + field('zip', 'ZIP code', 'inputmode="numeric" maxlength="5" autocomplete="postal-code"', answers.zip) + field('city', 'City', 'autocomplete="address-level2" maxlength="50"', answers.city) +
+          '<div class="field" data-field="state"><label for="nb-state">State</label><select id="nb-state" name="state" autocomplete="address-level1">' + opts + '</select><p class="ferr" id="nb-err-state"></p></div></div></div>'; },
+      check: function () { var e = {};
+        if (answers.address.trim().length < 4 || !/\d/.test(answers.address)) e.address = 'Enter your street number and name.';
+        if (!/^\d{5}$/.test(answers.zip)) e.zip = 'Enter a 5-digit ZIP.';
+        if (!answers.city.trim()) e.city = 'Enter your city.';
+        if (!answers.state) e.state = 'Choose your state.';
+        return Object.keys(e).length ? e : ''; } },
+    { id: 'phone', section: 'Contact', final: true,
+      html: function () { return '<div class="q"><h1 tabindex="-1">' + (first() ? esc(first()) + ', last step: ' : 'Last step: ') + 'where can a counselor reach you?</h1><p class="help">A counselor usually calls to go over your options.</p>' +
+          field('phone', 'Mobile or home phone', 'type="tel" inputmode="tel" autocomplete="tel-national" placeholder="(555) 555-0123"', fmtPhone(answers.phone)) + '</div>' +
+          '<p class="consent" id="nb-consent">By clicking “<strong>Submit &amp; Agree</strong>,” I authorize Northbridge Debt Help and its partner counseling agencies to contact me at the telephone number I provided, including by automated technology, prerecorded or artificial voice messages and text messages, even if my number is on a Do Not Call list. Consent is not a condition of any purchase. Message and data rates may apply. I also agree to the <a href="#terms">Terms of Use</a> and <a href="#privacy">Privacy Policy</a>.</p>'; },
+      check: function () { return answers.phone.length === 10 ? '' : { phone: 'Enter a 10-digit U.S. phone number.' }; } }
+  ];
+  var PROCESSING = steps.length, DONE = steps.length + 1, cur = 0, submitted = false, touched = false;
+
+  function val(name) { var el = form.querySelector('[name="' + name + '"]'); return el ? el.value.trim() : ''; }
+  function fmtPhone(v) { var d = (v || '').replace(/\D/g, '').slice(0, 10); return d.length < 4 ? d : d.length < 7 ? '(' + d.slice(0, 3) + ') ' + d.slice(3) : '(' + d.slice(0, 3) + ') ' + d.slice(3, 6) + '-' + d.slice(6); }
+
+  /* Build the current screen. The whole step is REPLACED (innerHTML), so the previous step's inputs leave the page. */
+  function render() {
+    var prog = document.getElementById('progress');
+    if (cur === PROCESSING) {
+      prog.hidden = true;
+      host.innerHTML = '<div class="processing"><div class="spin" aria-hidden="true"></div><h1 tabindex="-1" style="font-size:21px;color:var(--navy);margin:0 0 6px">Sending your request…</h1><p class="help" style="margin:0">Matching you with a counselor.</p></div>';
+      return;
+    }
+    if (cur === DONE) {
+      prog.hidden = true;
+      host.innerHTML = '<div class="done"><div class="tick" aria-hidden="true">✓</div><h1 tabindex="-1" style="font-size:23px;color:var(--navy);margin:0 0 8px">Your request is submitted' + (first() ? ', ' + esc(first()) : '') + '!</h1>' +
+        '<p class="help" style="margin:0">A Northbridge counselor will call you within one business day.</p><ol><li>Check your inbox for a copy of your request.</li><li>Keep your phone nearby for our call.</li><li>There’s no obligation to enroll.</li></ol></div>';
+      return;
+    }
+    var step = steps[cur];
+    prog.hidden = false;
+    document.getElementById('section').textContent = step.section;
+    var p = Math.round((cur + 1) / (steps.length + 1) * 100);
+    document.getElementById('pct').textContent = p + '% complete';
+    document.getElementById('bar').style.width = p + '%';
+    host.innerHTML = step.html() +
+      '<div class="actions"><button type="button" class="back" id="nb-back"' + (cur === 0 ? ' hidden' : '') + '>← Back</button>' +
+      '<button type="submit" class="next' + (step.final ? ' final' : '') + '" id="nb-next">' + (step.final ? 'Submit &amp; Agree' : 'Continue') + '</button></div>';
+    var h = host.querySelector('legend, h1'); if (h) h.focus({ preventScroll: true });
+  }
+  function clearErrors() { [].forEach.call(host.querySelectorAll('.ferr, .serr'), function (e) { e.textContent = ''; }); [].forEach.call(host.querySelectorAll('.bad'), function (e) { e.classList.remove('bad'); }); }
+  function showErrors(r) {
+    if (typeof r === 'string') { var s = document.getElementById('nb-err-step'); if (s) s.textContent = r; return; }
+    var firstBad = null;
+    Object.keys(r).forEach(function (k) { var e = document.getElementById('nb-err-' + k); if (e) e.textContent = r[k]; var f = host.querySelector('[data-field="' + k + '"]'); if (f) { f.classList.add('bad'); if (!firstBad) firstBad = f.querySelector('input, select'); } });
+    if (firstBad) firstBad.focus();
+  }
+  function goNext() {
+    if (cur >= steps.length) return;
+    clearErrors();
+    var step = steps[cur], r = step.check();
+    if (r) { showErrors(r); return; }
+    if (step.final) {
+      answers.tcpa_consent = true; submitted = true; cur = PROCESSING; render();
+      var lead = {}; Object.keys(answers).forEach(function (k) { lead[k] = Array.isArray(answers[k]) ? answers[k].join(',') : answers[k]; });
+      try { window.dispatchEvent(new CustomEvent('zippy:lead', { detail: lead })); } catch (e) {}
+      setTimeout(function () { cur = DONE; render(); }, 1800);
+      return;
+    }
+    cur++;
+    try { history.pushState({ nbStep: cur }, ''); } catch (e) {}
+    render();
+  }
+  function goBack() { if (cur <= 0 || cur >= steps.length) return; try { history.back(); } catch (e) { cur--; render(); } }
+
+  window.addEventListener('popstate', function (e) {
+    var s = e.state; if (!s || typeof s.nbStep !== 'number') { if (!submitted && cur > 0 && cur < steps.length) { cur = 0; render(); } return; }
+    if (submitted) return;
+    if (s.nbStep !== cur && s.nbStep < steps.length) { cur = s.nbStep; render(); }
+  });
+
+  /* THE SHAPE UNDER TEST: every Continue is a real submit; this listener cancels it and builds the next step at once. */
+  form.addEventListener('submit', function (e) { e.preventDefault(); goNext(); });
+
+  form.addEventListener('click', function (e) {
+    if (e.target.closest('#nb-back')) { goBack(); return; }
+    var minus = e.target.closest('#nb-minus'), plus = e.target.closest('#nb-plus');
+    if (minus || plus) { var r = document.getElementById('nb-debt'); r.value = Math.max(0, Math.min(STOPS.length - 1, +r.value + (plus ? 1 : -1))); r.dispatchEvent(new Event('input', { bubbles: true })); }
+  });
+  var pointer = false;
+  form.addEventListener('pointerdown', function () { pointer = true; });
+  form.addEventListener('keydown', function () { pointer = false; });
+  form.addEventListener('change', function (e) {
+    var t = e.target, step = steps[cur];
+    if (t.type === 'radio') {
+      answers[t.name] = t.value;
+      var se = document.getElementById('nb-err-step'); if (se) se.textContent = '';
+      /* single-choice steps move on by themselves after a tap — no submit event at all */
+      if (step && step.auto && pointer) setTimeout(function () { if (steps[cur] === step) goNext(); }, 300);
+    } else if (t.type === 'checkbox') {
+      var list = answers[t.name], at = list.indexOf(t.value);
+      if (t.checked && at < 0) list.push(t.value); else if (!t.checked && at > -1) list.splice(at, 1);
+    } else if (t.name === 'state') { answers.state = t.value; }
+  });
+  form.addEventListener('input', function (e) {
+    var t = e.target;
+    if (t.id === 'nb-debt') {
+      setAmount(STOPS[+t.value]); touched = true;
+      document.getElementById('nb-amount').textContent = money(answers.debt_estimate);
+      try { var u = new URL(location.href); u.searchParams.set('debt_amount', answers.debt_amount); history.replaceState(history.state, '', u); } catch (err) {}
+      return;
+    }
+    if (t.name === 'phone') { answers.phone = t.value.replace(/\D/g, '').replace(/^1(?=\d{10})/, '').slice(0, 10); t.value = fmtPhone(answers.phone); return; }
+    if (t.name === 'zip') {
+      t.value = t.value.replace(/\D/g, '').slice(0, 5); answers.zip = t.value;
+      var z = ZIPS[answers.zip];
+      if (z) {
+        var c = document.getElementById('nb-city'), s = document.getElementById('nb-state');
+        if (!answers.city.trim() || answers.city === autoCity) { answers.city = autoCity = z[0]; c.value = z[0]; }
+        answers.state = z[1]; s.value = z[1];
+      }
+      return;
+    }
+    if (/^dob_/.test(t.name)) { t.value = t.value.replace(/\D/g, ''); return; }
+    if (t.name in answers && typeof answers[t.name] === 'string') answers[t.name] = t.value;
+  });
+
+  try { history.replaceState({ nbStep: 0 }, ''); } catch (e) {}
+  render();
+})();
+</script>
+</body>
+</html>
